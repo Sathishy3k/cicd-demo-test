@@ -9,11 +9,13 @@ pipeline {
     // NOTE:
     // - If the upstream is a Multibranch Pipeline, use the full job name including branch,
     //   e.g., 'cicd-demo/main' or with folders like 'team/cicd-demo/main'.
-    // - Use string 'SUCCESS' to avoid sandbox/static field access issues.
+    // - Some Jenkins/plugin versions require a hudson.model.Result value for 'threshold'.
+    //   If your instance enforces Script Security, you may need to approve the static field
+    //   'hudson.model.Result.SUCCESS' in In-process Script Approval.
     triggers {
-        upstream(upstreamProjects: 'CICD - Demo/cicd-demo/main', threshold: 'SUCCESS')
+        upstream(upstreamProjects: 'CICD - Demo/cicd-demo/main', threshold: hudson.model.Result.SUCCESS)
         // Example for multibranch upstream:
-        // upstream(upstreamProjects: 'cicd-demo/main', threshold: 'SUCCESS')
+        // upstream(upstreamProjects: 'cicd-demo/main', threshold: hudson.model.Result.SUCCESS)
     }
 
     stages {
