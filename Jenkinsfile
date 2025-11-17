@@ -13,7 +13,7 @@ pipeline {
     //   If your instance enforces Script Security, you may need to approve the static field
     //   'hudson.model.Result.SUCCESS' in In-process Script Approval.
     triggers {
-        upstream(upstreamProjects: 'CICD - Demo/cicd-demo/main', threshold: hudson.model.Result.SUCCESS)
+        upstream(upstreamProjects: 'CICD-Demo/cicd-demo/main', threshold: hudson.model.Result.SUCCESS)
         // Example for multibranch upstream:
         // upstream(upstreamProjects: 'cicd-demo/main', threshold: hudson.model.Result.SUCCESS)
     }
