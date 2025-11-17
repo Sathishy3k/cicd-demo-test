@@ -6,8 +6,14 @@ pipeline {
     }
 
     // Trigger this job after cicd-demo job succeeds
+    // NOTE:
+    // - If the upstream is a Multibranch Pipeline, use the full job name including branch,
+    //   e.g., 'cicd-demo/main' or with folders like 'team/cicd-demo/main'.
+    // - Use string 'SUCCESS' to avoid sandbox/static field access issues.
     triggers {
-        upstream(upstreamProjects: 'cicd-demo', threshold: hudson.model.Result.SUCCESS)
+        upstream(upstreamProjects: 'CICD - Demo/cicd-demo/main', threshold: 'SUCCESS')
+        // Example for multibranch upstream:
+        // upstream(upstreamProjects: 'cicd-demo/main', threshold: 'SUCCESS')
     }
 
     stages {
@@ -49,7 +55,7 @@ pipeline {
         stage('Publish Test Results') {
             steps {
                 echo 'Publishing test results and coverage reports...'
-                
+
                 // Publish JUnit test results for graphical display
                 junit allowEmptyResults: true, testResults: 'reports/junit.xml'
 
@@ -75,9 +81,9 @@ pipeline {
         stage('Archive Artifacts') {
             steps {
                 echo 'Archiving test artifacts...'
-                archiveArtifacts artifacts: 'functional_tests.py, requirements.txt, reports/junit.xml, reports/coverage.xml', 
+                archiveArtifacts artifacts: 'functional_tests.py, requirements.txt, reports/junit.xml, reports/coverage.xml',
                                 allowEmptyArchive: false
-                archiveArtifacts artifacts: 'reports/html/**', 
+                archiveArtifacts artifacts: 'reports/html/**',
                                 allowEmptyArchive: true
                 echo 'Artifacts archived successfully!'
             }
